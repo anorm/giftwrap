@@ -1,0 +1,28 @@
+services:
+  app:
+    image: nginx:alpine
+    environment:
+      HTTP_PROXY: http://proxy:3128
+      http_proxy: http://proxy:3128
+      HTTPS_PROXY: http://proxy:3128
+      https_proxy: http://proxy:3128
+      NO_PROXY: localhost,127.0.0.1,proxy
+      no_proxy: localhost,127.0.0.1,proxy
+    networks:
+      - internal
+    depends_on:
+      - proxy
+
+  proxy:
+    image: ubuntu/squid
+    volumes:
+      - ./squid/squid.conf:/etc/squid/squid.conf:ro
+      - ./squid/allowlist.txt:/etc/squid/allowlist.txt:ro
+    networks:
+      - internal
+      - external
+
+networks:
+  internal:
+    internal: true
+  external:

@@ -1,0 +1,6 @@
+# Squid allowlist - one domain per line
+# Prefix with . to include all subdomains
+.example.com
+.github.com
+.pypi.org
+.npmjs.org
