@@ -4,3 +4,9 @@
 .github.com
 .pypi.org
 .npmjs.org
+.pythonhosted.org
+.nuget.org
+.opencode.ai
+.models.dev
+.githubusercontent.com
+.exa.ai

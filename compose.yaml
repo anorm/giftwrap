@@ -1,6 +1,6 @@
 services:
   app:
-    image: nginx:alpine
+    build: .
     environment:
       HTTP_PROXY: http://proxy:3128
       http_proxy: http://proxy:3128
@@ -8,6 +8,9 @@ services:
       https_proxy: http://proxy:3128
       NO_PROXY: localhost,127.0.0.1,proxy
       no_proxy: localhost,127.0.0.1,proxy
+    working_dir: ${PWD}
+    stdin_open: true
+    tty: true
     networks:
       - internal
     depends_on:
